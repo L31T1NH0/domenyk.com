@@ -115,7 +115,7 @@ export function LinksPageView({ data, links, preview = false }: { data: LinkPage
   const remaining = sections.filter(section => !["social", "contact", "contato"].includes(section.id))
   return <div className={styles.page} data-public-links={!preview || undefined}>
     {(settings?.heading || settings?.intro) && <header className={styles.hero}>
-      <img src="/images/links/leite-wave.gif" width={220} height={244} alt="Retrato de Domenyk" fetchPriority="high" className={styles.portrait} />
+      <img src="/images/links/leite-blockwalk.gif" width={220} height={244} alt="Retrato de Domenyk" fetchPriority="high" className={styles.portrait} />
       {settings.heading && <h1 className={styles.heading}>{settings.heading}</h1>}
       {settings.intro && <p className={styles.intro}>{settings.intro}</p>}
     </header>}
