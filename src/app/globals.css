@@ -262,13 +262,64 @@
     padding-inline: clamp(1rem, 2vw, 2rem);
   }
 
+  .home-timeline-thread-column {
+    padding-right: 1.25rem;
+  }
+
+  .home-timeline-thread-column::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: 0.625rem;
+    border-left: 1px solid rgb(115 115 115 / 0.2);
+    background: linear-gradient(to right, rgb(115 115 115 / 0.035), transparent);
+    pointer-events: none;
+  }
+
+  .home-timeline-thread-column::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    width: 2px;
+    height: 2rem;
+    border-radius: 999px;
+    background: rgb(115 115 115 / 0.35);
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: background-color 150ms ease, height 150ms ease;
+  }
+
+  .dark-mode .home-timeline-thread-column::after {
+    border-left-color: rgb(255 255 255 / 0.12);
+    background: linear-gradient(to right, rgb(255 255 255 / 0.04), transparent);
+  }
+
+  .dark-mode .home-timeline-thread-column::before {
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .home-timeline-thread-column:has(.home-timeline-utility-trigger:hover)::before,
+  .home-timeline-thread-column:has(.home-timeline-utility-rail:hover)::before,
+  .home-timeline-thread-column:has(.home-timeline-utility-rail:focus-within)::before {
+    height: 2.75rem;
+    background: #E00070;
+  }
+
+  .dark-mode .home-timeline-thread-column:has(.home-timeline-utility-trigger:hover)::before,
+  .dark-mode .home-timeline-thread-column:has(.home-timeline-utility-rail:hover)::before,
+  .dark-mode .home-timeline-thread-column:has(.home-timeline-utility-rail:focus-within)::before {
+    background: #ff83bd;
+  }
+
   .home-timeline-utility-trigger {
     display: block;
     position: absolute;
     inset-block: 0;
     right: 0;
     z-index: 20;
-    width: 1.25rem;
+    width: 2.5rem;
   }
 
   .home-timeline-utility-rail {
@@ -305,6 +356,10 @@
   .home-timeline-utility-rail {
     transition: none;
     transform: none;
+  }
+
+  .home-timeline-thread-column::before {
+    transition: none;
   }
 }
 
