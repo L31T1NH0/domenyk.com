@@ -323,12 +323,10 @@ export function TimelineUtilityRail({
   archives,
   categories,
   writingProgress = [],
-  standalone = false,
   isAdmin = false,
   searchQuery,
   feedMode,
 }: TimelineUtilityRailData & {
-  standalone?: boolean
   isAdmin?: boolean
   searchQuery: string
   feedMode: "all" | "posts" | "notes"
@@ -338,7 +336,7 @@ export function TimelineUtilityRail({
   return (
     <aside
       aria-label="Navegação complementar da timeline"
-      className={`home-timeline-utility-rail hidden min-w-0 min-[84rem]:absolute min-[84rem]:bottom-0 min-[84rem]:left-[calc(100%+1rem)] min-[84rem]:top-0 min-[84rem]:block ${standalone ? "min-[84rem]:w-48" : "min-[84rem]:right-[calc(100%-67.5vw-9.2125rem)]"}`}
+      className="home-timeline-utility-rail hidden min-w-0 min-[84rem]:block"
     >
       <div
         className="timeline-thread-scroll sticky top-4 max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-y-contain pr-1"

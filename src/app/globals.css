@@ -242,6 +242,72 @@
   }
 }
 
+.home-timeline-utility-trigger {
+  display: none;
+}
+
+@media (min-width: 84rem) {
+  .home-timeline-desktop-columns {
+    position: relative;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    align-self: flex-start;
+  }
+
+  .home-timeline-desktop-grid {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 1.4fr) minmax(0, 1.4fr);
+    align-items: stretch;
+    gap: clamp(1.5rem, 2.5vw, 3rem);
+    padding-inline: clamp(1rem, 2vw, 2rem);
+  }
+
+  .home-timeline-utility-trigger {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    z-index: 20;
+    width: 1.25rem;
+  }
+
+  .home-timeline-utility-rail {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    left: auto;
+    z-index: 30;
+    width: 41.1%;
+    padding-left: 1rem;
+    background-color: #f4f4f4;
+    box-shadow: -18px 0 24px -20px rgb(0 0 0 / 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(0.75rem);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  .dark-mode .home-timeline-utility-rail {
+    background-color: #040404;
+    box-shadow: -18px 0 24px -20px rgb(0 0 0 / 0.55);
+  }
+
+  .home-timeline-utility-trigger:hover + .home-timeline-utility-rail,
+  .home-timeline-utility-rail:hover,
+  .home-timeline-utility-rail:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-timeline-utility-rail {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* Tablets in landscape use the two-timeline desktop structure, while keeping
    the compact 1rem viewport gutters used by the mobile public shell. Physical
    tablet resolution can map to a smaller CSS viewport because of pixel ratio,
@@ -286,6 +352,7 @@
   }
 
   .home-timeline-standalone-feed,
+  .home-timeline-thread-column,
   .home-timeline-thread-rail {
     display: block;
   }

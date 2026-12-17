@@ -1233,6 +1233,12 @@ export function HomeTimeline({ posts, totalPosts, totalNotes, initialNotes, desk
       : "Pesquisar artigos e notas"
   const hasDesktopThreads = desktopThreadItems.length > 0
   const hasDesktopStandaloneItems = desktopVisibleItems.length > 0
+  const utilitySearchQuery = searchError ? "" : searchQuery
+  const hasUtilityRail = utilityRail.archives.length > 0
+    || utilityRail.categories.length > 0
+    || utilityRail.writingProgress.length > 0
+    || Boolean(utilitySearchQuery)
+    || isAdmin
 
   function renderNoteGroup(
     item: Extract<TimelineDisplayItem, { type: "note-group" }>,
@@ -1295,10 +1301,8 @@ export function HomeTimeline({ posts, totalPosts, totalNotes, initialNotes, desk
       aria-label="Timeline"
       aria-busy={isNavigationPending || isLoadingMore}
       className={[
-        "flex w-full min-w-0 touch-pan-y flex-col gap-5 self-center",
-        hasDesktopThreads
-          ? "home-timeline-dual min-[84rem]:w-[calc(50vw+14.25rem)] min-[84rem]:self-start min-[96rem]:w-[calc(50vw+13.25rem)] min-[96.5rem]:w-[61.5rem]"
-          : "",
+        "home-timeline-desktop-columns flex w-full min-w-0 touch-pan-y flex-col gap-5 self-center",
+        hasDesktopThreads ? "home-timeline-dual" : "",
       ].join(" ")}
       onPointerDownCapture={swipeNavigation.handlePointerDown}
       onPointerMoveCapture={swipeNavigation.handlePointerMove}
@@ -1307,13 +1311,11 @@ export function HomeTimeline({ posts, totalPosts, totalNotes, initialNotes, desk
       onClickCapture={swipeNavigation.handleClickCapture}
     >
       <div className={[
-        "relative flex min-w-0 flex-col gap-5",
-        hasDesktopThreads
-          ? "home-timeline-dual-grid min-[84rem]:left-[calc(-17.5vw+6.0375rem)] min-[84rem]:grid min-[84rem]:grid-cols-[34.5rem_minmax(0,1fr)] min-[84rem]:items-start min-[84rem]:gap-8 min-[96rem]:gap-12"
-          : "",
+        "home-timeline-desktop-grid relative flex min-w-0 flex-col gap-5",
+        hasDesktopThreads ? "home-timeline-dual-grid" : "",
       ].join(" ")}>
+        <TimelinePersonalRail isAdmin={isAdmin} />
         <div className={`home-timeline-primary-column relative flex min-w-0 flex-col gap-5 ${hasDesktopThreads ? "min-[84rem]:pt-3" : ""}`}>
-          <TimelinePersonalRail isAdmin={isAdmin} hasDesktopThreads={hasDesktopThreads} />
           <div className={`home-timeline-dual-search-row relative z-10 flex flex-col gap-3 ${hasDesktopThreads ? "min-[84rem]:absolute min-[84rem]:inset-x-0 min-[84rem]:-top-[2.375rem]" : ""}`}>
             <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
               <form
@@ -1458,10 +1460,11 @@ export function HomeTimeline({ posts, totalPosts, totalNotes, initialNotes, desk
         </div>
         </div>
 
+        <div className="home-timeline-thread-column relative hidden min-w-0 min-[84rem]:block">
         {hasDesktopThreads && (
           <aside
             aria-label={`Threads da timeline, ${desktopRailThreadCount} no total`}
-            className="home-timeline-thread-rail relative hidden min-w-0 self-start min-[84rem]:sticky min-[84rem]:top-4 min-[84rem]:block"
+            className="home-timeline-thread-rail relative min-w-0 self-start min-[84rem]:sticky min-[84rem]:top-4"
           >
             <div
               ref={threadRailScrollRef}
@@ -1534,15 +1537,18 @@ export function HomeTimeline({ posts, totalPosts, totalNotes, initialNotes, desk
           </aside>
         )}
 
-        {(hasDesktopThreads || utilityRail.writingProgress.length > 0 || isAdmin) && (
-          <TimelineUtilityRail
-            {...utilityRail}
-            standalone={!hasDesktopThreads}
-            isAdmin={isAdmin}
-            searchQuery={searchError ? "" : searchQuery}
-            feedMode={feedMode}
-          />
+        {hasUtilityRail && (
+          <>
+            <div aria-hidden className="home-timeline-utility-trigger" />
+            <TimelineUtilityRail
+              {...utilityRail}
+              isAdmin={isAdmin}
+              searchQuery={utilitySearchQuery}
+              feedMode={feedMode}
+            />
+          </>
         )}
+        </div>
       </div>
     </section>
   )
